@@ -1,0 +1,20 @@
+services:
+  healthchecklab-sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: healthchecklab-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "HealthCheckLab_123"
+    ports:
+      - "1435:1433"
+    volumes:
+      - healthchecklab_sql_data:/var/opt/mssql
+
+  healthchecklab-redis:
+    image: redis:latest
+    container_name: healthchecklab-redis
+    ports:
+      - "6381:6379"
+
+volumes:
+  healthchecklab_sql_data:
